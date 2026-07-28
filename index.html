@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Focus Flow</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Focus Flow</h1>
+      <div class="mode-tabs">
+        <button class="mode-btn active" data-mode="focus">Focus</button>
+        <button class="mode-btn" data-mode="short">Short Break</button>
+        <button class="mode-btn" data-mode="long">Long Break</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="timer-wrap">
+        <svg class="ring" viewBox="0 0 240 240">
+          <circle class="ring-bg" cx="120" cy="120" r="108" />
+          <circle class="ring-progress" cx="120" cy="120" r="108" />
+        </svg>
+        <div class="timer-center">
+          <div class="time" id="time">25:00</div>
+          <div class="current-task" id="currentTask">No task selected</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="startPauseBtn" class="primary">Start</button>
+        <button id="resetBtn" class="secondary">Reset</button>
+        <button id="skipBtn" class="secondary">Skip</button>
+      </div>
+
+      <div class="sessions-count" id="sessionsCount">0 focus sessions completed today</div>
+
+      <section class="tasks">
+        <h2>Tasks</h2>
+        <form id="taskForm">
+          <input type="text" id="taskInput" placeholder="What are you working on?" autocomplete="off" />
+          <button type="submit">Add</button>
+        </form>
+        <ul id="taskList"></ul>
+      </section>
+
+      <section class="history">
+        <div class="history-header">
+          <h2>Session History</h2>
+          <button id="clearHistoryBtn" class="link-btn">Clear</button>
+        </div>
+        <ul id="historyList"></ul>
+      </section>
+
+      <section class="settings">
+        <h2>Settings</h2>
+        <div class="settings-grid">
+          <label>Focus (min) <input type="number" id="focusDuration" min="1" max="120" /></label>
+          <label>Short Break (min) <input type="number" id="shortDuration" min="1" max="60" /></label>
+          <label>Long Break (min) <input type="number" id="longDuration" min="1" max="60" /></label>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <audio id="chime" preload="auto"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
